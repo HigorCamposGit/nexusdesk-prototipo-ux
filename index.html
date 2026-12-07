@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusDesk — Protótipo Service Desk</title>
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/global.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">NexusDesk</div>
+      <button class="nav-btn active" type="button">Dashboard & Chamados</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h1>Central de Chamados</h1>
+        <button class="btn-primary" id="btn-open-modal" type="button">+ Novo Chamado</button>
+      </header>
+
+      <section class="kpis">
+        <article class="card">
+          <div class="card-label">Abertos</div>
+          <div class="card-value" id="kpi-abertos">0</div>
+        </article>
+        <article class="card">
+          <div class="card-label">Em Andamento</div>
+          <div class="card-value" id="kpi-andamento">0</div>
+        </article>
+        <article class="card">
+          <div class="card-label">Críticos</div>
+          <div class="card-value" id="kpi-criticos">0</div>
+        </article>
+        <article class="card">
+          <div class="card-label">Resolvidos</div>
+          <div class="card-value" id="kpi-resolvidos">0</div>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="topbar" style="margin-bottom: 1rem;">
+          <div class="filters">
+            <button class="filter-btn active" data-status="Todos" type="button">Todos</button>
+            <button class="filter-btn" data-status="Aberto" type="button">Aberto</button>
+            <button class="filter-btn" data-status="Em Andamento" type="button">Em Andamento</button>
+            <button class="filter-btn" data-status="Resolvido" type="button">Resolvido</button>
+          </div>
+          <input class="input" id="search-input" type="search" placeholder="Buscar por código ou título..." />
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Título</th>
+                <th>Categoria</th>
+                <th>Prioridade</th>
+                <th>Status</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tickets-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <h2>Abrir Novo Chamado</h2>
+      <form id="ticket-form">
+        <div class="form-field">
+          <label for="field-titulo">Título</label>
+          <input class="input" id="field-titulo" type="text" required placeholder="Ex.: Sem acesso ao sistema" />
+        </div>
+
+        <div class="form-field">
+          <label for="field-categoria">Categoria</label>
+          <select class="select" id="field-categoria">
+            <option value="Rede">Rede</option>
+            <option value="Acesso">Acesso</option>
+            <option value="Hardware">Hardware</option>
+            <option value="Software">Software</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="field-prioridade">Prioridade</label>
+          <select class="select" id="field-prioridade">
+            <option value="Baixa">Baixa</option>
+            <option value="Média">Média</option>
+            <option value="Alta">Alta</option>
+            <option value="Crítica">Crítica</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="field-descricao">Descrição</label>
+          <textarea class="textarea" id="field-descricao" rows="3" required placeholder="Descreva o problema..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-secondary" id="btn-close-modal" type="button">Cancelar</button>
+          <button class="btn-primary" type="submit">Criar Chamado</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="src/data/mockData.js"></script>
+  <script src="src/js/app.js"></script>
+</body>
+</html>
