@@ -1,0 +1,12 @@
+# Arquivos e pastas do sistema e editores
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.vscode/
+
+# Outros projetos ou dependências locais
+node_modules/
+__pycache__/
+*.pyc
+.env
